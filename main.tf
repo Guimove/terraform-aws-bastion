@@ -166,6 +166,12 @@ resource "aws_lb" "bastion_lb" {
   subnets = var.elb_subnets
 
   load_balancer_type = "network"
+  access_logs {
+    bucket  = aws_s3_bucket.bucket.id
+    prefix  = "bastion_lb_access_logs"
+    enabled = true
+  }
+
   tags               = merge(var.tags)
 
   lifecycle {
